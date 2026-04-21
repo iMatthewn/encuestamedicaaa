@@ -1,0 +1,212 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1.5rem 0;max-width:680px}
+.header{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.header svg{color:var(--color-text-secondary);flex-shrink:0}
+.header-text h2{font-size:17px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.header-text p{font-size:13px;color:var(--color-text-secondary)}
+.q-block{margin-bottom:1.75rem}
+.q-num{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.q-label{font-size:15px;color:var(--color-text-primary);line-height:1.5;margin-bottom:12px;font-weight:400}
+.q-sub{font-size:12px;color:var(--color-text-secondary);margin-bottom:10px;margin-top:-8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 14px;font-size:13px;color:var(--color-text-primary);background:var(--color-background-primary);cursor:pointer;transition:all .15s}
+.pill:hover{background:var(--color-background-secondary)}
+.pill.sel{background:#E6F1FB;border-color:#378ADD;color:#185FA5}
+.stars{display:flex;gap:6px}
+.star{width:32px;height:32px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;background:var(--color-background-primary);transition:all .15s;color:var(--color-text-secondary)}
+.star:hover,.star.sel{background:#FAEEDA;border-color:#BA7517;color:#BA7517}
+.scale-row{display:flex;gap:6px;flex-wrap:wrap}
+.scale-btn{width:40px;height:40px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);transition:all .15s}
+.scale-btn:hover{background:var(--color-background-secondary)}
+.scale-btn.sel{background:#E6F1FB;border-color:#378ADD;color:#185FA5}
+.scale-labels{display:flex;justify-content:space-between;margin-top:4px}
+.scale-labels span{font-size:11px;color:var(--color-text-tertiary)}
+.range-wrap{padding:4px 0}
+.range-val{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.range-val span{font-size:13px;font-weight:400;color:var(--color-text-secondary)}
+input[type=range]{width:100%}
+.range-labels{display:flex;justify-content:space-between;margin-top:4px}
+.range-labels span{font-size:11px;color:var(--color-text-tertiary)}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.card-opt{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:12px 14px;cursor:pointer;background:var(--color-background-primary);text-align:left;transition:all .15s}
+.card-opt:hover{background:var(--color-background-secondary)}
+.card-opt.sel{background:#E6F1FB;border-color:#378ADD}
+.card-opt.sel .card-title{color:#185FA5}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.card-sub{font-size:11px;color:var(--color-text-tertiary)}
+.textarea{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 12px;font-size:13px;font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-primary);resize:vertical;min-height:72px;outline:none}
+.textarea:focus{border-color:#378ADD}
+.footer{display:flex;justify-content:flex-end;padding-top:1rem;border-top:0.5px solid var(--color-border-tertiary);margin-top:.5rem}
+.submit-btn{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 20px;font-size:14px;cursor:pointer;color:var(--color-text-primary);transition:all .15s}
+.submit-btn:hover{background:var(--color-background-secondary)}
+.submit-btn:active{transform:scale(.98)}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:1.5rem 0}
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <svg width="28" height="28" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 1 1 0 16A8 8 0 0 1 10 2Zm0 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 2.25a.75.75 0 0 1 .75.75v4.19l2.03 2.03a.75.75 0 1 1-1.06 1.06l-2.25-2.25A.75.75 0 0 1 9.25 11V6.5A.75.75 0 0 1 10 5.75Z"/></svg>
+    <div class="header-text">
+      <h2>Encuesta: Historia Clínica Digital Unificada</h2>
+      <p>Plataforma de Interoperabilidad de Salud (PIS) — HealthConnect Perú</p>
+    </div>
+  </div>
+
+  <!-- P1 -->
+  <div class="q-block">
+    <div class="q-num">Pregunta 1</div>
+    <div class="q-label">¿Con qué frecuencia ha tenido que repetir exámenes o estudios médicos porque el médico no tenía acceso a sus resultados anteriores?</div>
+    <div class="pills" id="p1">
+      <button class="pill" onclick="sel(this,'p1')">Nunca</button>
+      <button class="pill" onclick="sel(this,'p1')">1–2 veces</button>
+      <button class="pill" onclick="sel(this,'p1')">3–5 veces</button>
+      <button class="pill" onclick="sel(this,'p1')">Más de 5 veces</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- P2 -->
+  <div class="q-block">
+    <div class="q-num">Pregunta 2</div>
+    <div class="q-label">Imagine que puede ver toda su historia clínica (resultados, recetas, diagnósticos) en una sola aplicación, sin importar si fue atendido en EsSalud, MINSA o una clínica privada. ¿Qué tan satisfecho/a se sentiría con eso?</div>
+    <div class="stars" id="p2">
+      <button class="star" onclick="starSel(1)" id="s1">★</button>
+      <button class="star" onclick="starSel(2)" id="s2">★</button>
+      <button class="star" onclick="starSel(3)" id="s3">★</button>
+      <button class="star" onclick="starSel(4)" id="s4">★</button>
+      <button class="star" onclick="starSel(5)" id="s5">★</button>
+    </div>
+    <div style="margin-top:6px;font-size:11px;color:var(--color-text-tertiary)">1 = Nada satisfecho — 5 = Muy satisfecho</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- P3 -->
+  <div class="q-block">
+    <div class="q-num">Pregunta 3</div>
+    <div class="q-label">¿Cuánto estaría dispuesto/a a pagar mensualmente por acceder a esta plataforma unificada de su historial médico?</div>
+    <div class="range-wrap">
+      <div class="range-val" id="price-val">S/ 15 <span>/ mes</span></div>
+      <input type="range" min="0" max="60" step="5" value="15" oninput="updPrice(this.value)">
+      <div class="range-labels"><span>S/ 0 (gratis)</span><span>S/ 60 / mes</span></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- P4 -->
+  <div class="q-block">
+    <div class="q-num">Pregunta 4</div>
+    <div class="q-label">¿Cuál de las siguientes funciones le parece más importante en una plataforma de historial médico unificado? <em style="font-size:12px;color:var(--color-text-tertiary)">(Seleccione todas las que aplique)</em></div>
+    <div class="cards-grid" id="p4">
+      <button class="card-opt" onclick="multiSel(this,'p4')">
+        <div class="card-title">📋 Ver mi historial completo</div>
+        <div class="card-sub">Diagnósticos, recetas y exámenes en un solo lugar</div>
+      </button>
+      <button class="card-opt" onclick="multiSel(this,'p4')">
+        <div class="card-title">🔒 Control de acceso</div>
+        <div class="card-sub">Decidir qué médico puede ver qué datos</div>
+      </button>
+      <button class="card-opt" onclick="multiSel(this,'p4')">
+        <div class="card-title">📤 Compartir con médicos</div>
+        <div class="card-sub">Enviar mi historial fácilmente a cualquier especialista</div>
+      </button>
+      <button class="card-opt" onclick="multiSel(this,'p4')">
+        <div class="card-title">💊 Gestión de recetas</div>
+        <div class="card-sub">Ver y renovar medicamentos desde la app</div>
+      </button>
+      <button class="card-opt" onclick="multiSel(this,'p4')">
+        <div class="card-title">🔔 Alertas e historial familiar</div>
+        <div class="card-sub">Monitorear la salud de familiares a cargo</div>
+      </button>
+      <button class="card-opt" onclick="multiSel(this,'p4')">
+        <div class="card-title">📊 Resultados de laboratorio</div>
+        <div class="card-sub">Acceso inmediato sin ir a recoger resultados</div>
+      </button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- P5 -->
+  <div class="q-block">
+    <div class="q-num">Pregunta 5</div>
+    <div class="q-label">¿Qué tan de acuerdo está con que sus datos médicos sean compartidos (de forma anónima y segura) para mejorar la salud pública en el Perú?</div>
+    <div class="scale-row" id="p5">
+      <button class="scale-btn" onclick="sel(this,'p5')">1</button>
+      <button class="scale-btn" onclick="sel(this,'p5')">2</button>
+      <button class="scale-btn" onclick="sel(this,'p5')">3</button>
+      <button class="scale-btn" onclick="sel(this,'p5')">4</button>
+      <button class="scale-btn" onclick="sel(this,'p5')">5</button>
+    </div>
+    <div class="scale-labels"><span>Totalmente en desacuerdo</span><span>Totalmente de acuerdo</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- P6 -->
+  <div class="q-block">
+    <div class="q-num">Pregunta 6</div>
+    <div class="q-label">¿Cuál es su mayor preocupación respecto a tener toda su información médica en una plataforma digital?</div>
+    <div class="pills" id="p6">
+      <button class="pill" onclick="sel(this,'p6')">Seguridad y privacidad</button>
+      <button class="pill" onclick="sel(this,'p6')">No sé usarla / tecnología</button>
+      <button class="pill" onclick="sel(this,'p6')">Errores en los datos</button>
+      <button class="pill" onclick="sel(this,'p6')">No confío en el Estado</button>
+      <button class="pill" onclick="sel(this,'p6')">Ninguna</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- P7 bonus -->
+  <div class="q-block">
+    <div class="q-num">Pregunta 7 — Abierta</div>
+    <div class="q-label">¿Tiene algún comentario adicional o sugerencia sobre cómo debería funcionar esta plataforma para ser útil en su caso?</div>
+    <textarea class="textarea" id="p7" placeholder="Escriba aquí su respuesta (opcional)..."></textarea>
+  </div>
+
+  <div class="footer">
+    <button class="submit-btn" onclick="submit()">Enviar respuestas ↗</button>
+  </div>
+</div>
+
+<script>
+let starVal=0;
+function sel(el,grp){
+  document.querySelectorAll('#'+grp+' .pill, #'+grp+' .scale-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function multiSel(el,grp){
+  el.classList.toggle('sel');
+}
+function starSel(n){
+  starVal=n;
+  for(let i=1;i<=5;i++){
+    document.getElementById('s'+i).classList.toggle('sel',i<=n);
+  }
+}
+function updPrice(v){
+  document.getElementById('price-val').innerHTML=v==0?'Gratis <span>(no pagaría)</span>':'S/ '+v+' <span>/ mes</span>';
+}
+function submit(){
+  const get=grp=>{let s=document.querySelector('#'+grp+' .sel');return s?s.textContent.trim():'(sin respuesta)'};
+  const getMulti=grp=>{let ss=document.querySelectorAll('#'+grp+' .sel');return ss.length?[...ss].map(s=>s.querySelector('.card-title')?.textContent.replace(/^./,'').trim()||s.textContent.trim()).join(', '):'(sin respuesta)'};
+  const priceEl=document.getElementById('price-val');
+  const price=priceEl.textContent.replace('<span>','').replace('</span>','').trim();
+  const comment=document.getElementById('p7').value||'(sin comentario)';
+  const msg=`Respuestas encuesta PIS — HealthConnect Perú:
+P1 (repetición de exámenes): ${get('p1')}
+P2 (satisfacción con historial unificado): ${starVal||'(sin respuesta)'}/5 estrellas
+P3 (disposición de pago): ${price}
+P4 (funciones más importantes): ${getMulti('p4')}
+P5 (acuerdo con datos anónimos para salud pública): ${get('p5')}/5
+P6 (mayor preocupación): ${get('p6')}
+P7 (comentario abierto): ${comment}`;
+  sendPrompt(msg);
+}
+</script>
